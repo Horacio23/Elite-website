@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Élite Med Spa — Luxury Aesthetic & Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ---- Tokens extracted from the photograph ---- */
+  :root{
+    --bg:        #F7F1EA;   /* porcelain / cream floor */
+    --bg-warm:   #EFE4D6;   /* soft upholstery cream */
+    --taupe-50:  #E8D8C6;
+    --taupe-100: #D9C2AA;
+    --taupe-200: #C9AE98;   /* main wall taupe */
+    --taupe-300: #A88B72;
+    --taupe-400: #7E5D44;
+    --bronze:    #6B4A32;   /* deep logo bronze */
+    --bronze-ink:#3E2A1C;
+    --glow:      #EBC995;   /* candlelight LED */
+    --glow-soft: #F7E3C4;
+    --ink:       #2A211B;
+    --ink-soft:  #5A4A3E;
+    --line:      rgba(107,74,50,.18);
+    --line-soft: rgba(107,74,50,.10);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  img{display:block;max-width:100%}
+
+  /* ---- Type system ---- */
+  .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-0.005em}
+  .eyebrow{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--taupe-400)}
+  .mono-label{font-family:'Inter';font-size:10.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+
+  /* ---- Layout helpers ---- */
+  .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+  @media(max-width:720px){.wrap{padding:0 22px}}
+
+  /* =================================================================
+     TOP BAR
+  ================================================================== */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;
+    transition:background .35s ease, backdrop-filter .35s ease, border-color .35s ease, color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .topbar.scrolled{
+    background:rgba(247,241,234,.85);
+    backdrop-filter:saturate(1.2) blur(14px);
+    -webkit-backdrop-filter:saturate(1.2) blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar .lockup{display:flex;align-items:center;gap:10px;color:#fff}
+  .topbar.scrolled .lockup{color:var(--bronze-ink)}
+  .topbar .lockup .mark{font-family:'Cormorant Garamond';font-size:26px;font-weight:500;font-style:italic;letter-spacing:-0.01em;line-height:1}
+  .topbar .lockup .sub{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;margin-top:2px;opacity:.85}
+  .nav{display:flex;gap:36px;align-items:center}
+  .nav a{
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.88);
+    font-weight:500;transition:color .25s, opacity .25s;
+  }
+  .topbar.scrolled .nav a{color:var(--ink-soft)}
+  .nav a:hover{opacity:.7}
+  .nav-cta{
+    padding:10px 18px;border:1px solid rgba(255,255,255,.7);border-radius:999px;
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#fff;
+    transition:all .25s;
+  }
+  .topbar.scrolled .nav-cta{border-color:var(--bronze);color:var(--bronze-ink)}
+  .nav-cta:hover{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+  .topbar.scrolled .nav-cta:hover{background:var(--bronze);color:#fff}
+  .top-right{display:flex;align-items:center;gap:14px}
+  .lang-toggle{
+    display:inline-flex;align-items:center;gap:2px;
+    padding:4px;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(8px);
+    transition:all .25s;
+  }
+  .topbar.scrolled .lang-toggle{background:rgba(107,74,50,.06);border-color:var(--line)}
+  .lang-toggle button{
+    padding:6px 12px;border-radius:999px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+    color:rgba(255,255,255,.75);transition:all .2s;
+  }
+  .topbar.scrolled .lang-toggle button{color:var(--ink-soft)}
+  .lang-toggle button.on{background:#fff;color:var(--bronze-ink)}
+  .topbar.scrolled .lang-toggle button.on{background:var(--bronze);color:#fff}
+  .lang-toggle button:hover:not(.on){color:#fff}
+  .topbar.scrolled .lang-toggle button:hover:not(.on){color:var(--bronze)}
+  @media(max-width:860px){ .nav{display:none} .topbar{padding:16px 22px} }
+  @media(max-width:480px){ .lang-toggle button{padding:6px 9px;font-size:10.5px;letter-spacing:.14em} }
+
+  /* =================================================================
+     HERO
+  ================================================================== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    color:#fff;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-media{position:absolute;inset:0;z-index:-2}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  .hero-scrim{
+    position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(120% 80% at 20% 60%, rgba(20,12,6,.72) 0%, rgba(20,12,6,.45) 40%, rgba(20,12,6,.15) 70%, transparent 100%),
+      linear-gradient(180deg, rgba(20,12,6,.45) 0%, rgba(20,12,6,.05) 35%, rgba(20,12,6,.15) 70%, rgba(20,12,6,.55) 100%);
+  }
+
+  .hero-inner{
+    position:relative;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);
+    gap:64px;
+    align-items:center;
+    padding:128px 40px 96px;
+    max-width:1360px;
+    margin:0 auto;
+  }
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr;padding:120px 22px 40px;gap:36px;align-items:start}
+  }
+
+  .hero-copy .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:7px 14px 7px 10px;border-radius:999px;
+    background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    margin-bottom:28px;
+  }
+  .hero-copy .badge .dot{width:6px;height:6px;border-radius:999px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+  .hero-copy h1{
+    font-family:'Cormorant Garamond';
+    font-weight:400;
+    font-size:clamp(48px, 7.2vw, 104px);
+    line-height:.98;
+    letter-spacing:-0.015em;
+    text-wrap:pretty;
+    margin-bottom:26px;
+  }
+  .hero-copy h1 em{font-style:italic;color:var(--glow-soft);font-weight:400}
+  .hero-copy h1 .pound{
+    display:inline-block;
+    background:linear-gradient(180deg,#fff 0%, #f5e5cc 55%, #c99a5d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-style:italic;
+    padding-right:.05em;
+  }
+  .hero-copy p.lede{
+    font-size:17px;line-height:1.55;color:rgba(255,255,255,.82);
+    max-width:540px;font-weight:300;
+    margin-bottom:36px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:18px 28px;border-radius:999px;
+    font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+    transition:transform .25s, box-shadow .25s, background .25s, color .25s;
+    cursor:pointer;
+  }
+  .btn-primary{
+    background:#fff;color:var(--bronze-ink);
+    box-shadow:0 20px 45px -15px rgba(235,201,149,.55), 0 0 0 1px rgba(255,255,255,.4) inset;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 28px 60px -18px rgba(235,201,149,.7)}
+  .btn-primary .arrow{display:inline-block;transition:transform .25s}
+  .btn-primary:hover .arrow{transform:translateX(3px)}
+  .btn-ghost{
+    color:#fff;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.05);
+    backdrop-filter:blur(8px);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.13)}
+
+  /* hero offer card */
+  .offer-card{
+    position:relative;
+    border-radius:20px;
+    padding:30px 28px 26px;
+    background:linear-gradient(180deg, rgba(255,252,247,.92) 0%, rgba(247,238,225,.88) 100%);
+    backdrop-filter:blur(24px);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 40px 80px -30px rgba(20,12,6,.45), 0 0 0 1px rgba(107,74,50,.08) inset;
+    color:var(--bronze-ink);
+    max-width:440px;
+    justify-self:end;
+    align-self:end;
+    margin-bottom:20px;
+  }
+  @media(max-width:900px){.offer-card{justify-self:start;margin-bottom:0;max-width:none;width:100%}}
+  .offer-card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 60% at 50% 0%, rgba(235,201,149,.45) 0%, transparent 55%);
+  }
+  .offer-card .label{display:flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--bronze)}
+  .offer-card .label .line{flex:1;height:1px;background:var(--line)}
+  .offer-card h3{font-family:'Cormorant Garamond';font-size:30px;line-height:1.05;font-weight:500;margin-bottom:8px}
+  .offer-card .sub{font-size:13.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:18px}
+  .offer-card .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+  .offer-card .price{font-family:'Cormorant Garamond';font-size:44px;line-height:1;font-weight:500;color:var(--bronze-ink);letter-spacing:-.01em}
+  .offer-card .price .strike{font-size:20px;color:var(--taupe-300);text-decoration:line-through;margin-right:8px;font-weight:400}
+  .offer-card .price-meta{font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);line-height:1.4}
+  .offer-feats{display:grid;gap:10px;margin-bottom:22px}
+  .offer-feats li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft);line-height:1.45}
+  .offer-feats li .tick{flex:0 0 auto;width:16px;height:16px;border-radius:999px;background:var(--bronze);color:#fff;display:grid;place-items:center;margin-top:1px}
+  .offer-feats li .tick svg{width:9px;height:9px}
+  .offer-card .btn-primary{width:100%;justify-content:center;background:var(--bronze);color:#fff;box-shadow:0 10px 30px -10px rgba(107,74,50,.55)}
+  .offer-card .btn-primary:hover{background:var(--bronze-ink)}
+  .offer-card .fine{font-size:10.5px;color:var(--taupe-300);text-align:center;margin-top:12px;letter-spacing:.03em}
+
+  /* hero bottom strip */
+  .hero-strip{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;
+    border-top:1px solid rgba(255,255,255,.12);
+    background:rgba(20,12,6,.28);
+    backdrop-filter:blur(8px);
+    color:rgba(255,255,255,.85);
+    padding:14px 40px;
+    display:flex;align-items:center;justify-content:space-between;gap:30px;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    flex-wrap:wrap;
+  }
+  .hero-strip .item{display:flex;align-items:center;gap:10px;font-weight:500}
+  .hero-strip .item svg{opacity:.8}
+  .hero-strip .divider{width:4px;height:4px;border-radius:999px;background:rgba(255,255,255,.4)}
+  @media(max-width:720px){.hero-strip{padding:12px 22px;font-size:10.5px;gap:14px}.hero-strip .divider{display:none}}
+
+  /* =================================================================
+     SECTIONS — general
+  ================================================================== */
+  section{padding:120px 0;position:relative}
+  .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:end;margin-bottom:72px}
+  .section-head h2{font-family:'Cormorant Garamond';font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-0.015em;color:var(--bronze-ink);text-wrap:balance}
+  .section-head h2 em{font-style:italic;color:var(--bronze)}
+  .section-head p{font-size:15.5px;line-height:1.6;color:var(--ink-soft);max-width:440px;font-weight:300}
+  @media(max-width:860px){.section-head{grid-template-columns:1fr;gap:22px}}
+
+  /* =================================================================
+     PROGRAM (weight loss focus) — split feature
+  ================================================================== */
+  .program{background:linear-gradient(180deg,var(--bg) 0%, var(--bg-warm) 100%)}
+  .program-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+  @media(max-width:900px){.program-grid{grid-template-columns:1fr;gap:40px}}
+  .program-visual{
+    position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;
+    background:linear-gradient(135deg,var(--taupe-100) 0%, var(--taupe-200) 100%);
+    box-shadow:0 40px 80px -30px rgba(107,74,50,.35);
+  }
+  .program-visual .placeholder{
+    position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px),
+      linear-gradient(180deg,var(--taupe-100) 0%, var(--taupe-200) 100%);
+    display:grid;place-items:center;
+    color:rgba(62,42,28,.6);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;
+    text-align:center;padding:24px;
+  }
+  .program-visual .stat{
+    position:absolute;left:24px;bottom:24px;right:24px;
+    background:rgba(255,252,247,.96);
+    border-radius:14px;padding:18px 20px;
+    display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;
+    box-shadow:0 20px 40px -15px rgba(20,12,6,.25);
+  }
+  .program-visual .stat .num{font-family:'Cormorant Garamond';font-size:44px;line-height:1;color:var(--bronze-ink);font-weight:500}
+  .program-visual .stat .txt{font-size:12px;color:var(--ink-soft);line-height:1.4}
+  .program-visual .stat .txt strong{color:var(--ink);font-weight:600;display:block;font-size:13px;margin-bottom:2px}
+
+  .program-copy .mono-label{margin-bottom:18px;display:block}
+  .program-copy h2{font-family:'Cormorant Garamond';font-weight:400;font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-0.015em;color:var(--bronze-ink);margin-bottom:22px;text-wrap:pretty}
+  .program-copy h2 em{font-style:italic;color:var(--bronze)}
+  .program-copy p.lede{font-size:16px;line-height:1.6;color:var(--ink-soft);margin-bottom:32px;font-weight:300;max-width:520px}
+
+  .phases{display:grid;gap:0;margin-bottom:32px;border-top:1px solid var(--line-soft)}
+  .phase{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-soft);align-items:center}
+  .phase .wk{font-family:'Cormorant Garamond';font-size:22px;color:var(--bronze);font-style:italic}
+  .phase .nm{font-size:14px;font-weight:500;color:var(--ink)}
+  .phase .nm small{display:block;color:var(--ink-soft);font-weight:400;font-size:12.5px;margin-top:2px}
+  .phase .tag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe-400);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+
+  .program-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn-dark{background:var(--bronze-ink);color:#fff;padding:18px 26px}
+  .btn-dark:hover{background:var(--bronze)}
+  .btn-text{color:var(--bronze);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+  .btn-text:hover{opacity:.7}
+
+  /* =================================================================
+     SERVICES grid
+  ================================================================== */
+  .services{background:var(--bg)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:22px;overflow:hidden}
+  @media(max-width:900px){.svc-grid{grid-template-columns:1fr}}
+  .svc{background:var(--bg-warm);padding:38px 32px 32px;display:flex;flex-direction:column;gap:14px;min-height:280px;transition:background .3s;cursor:pointer;position:relative}
+  .svc:hover{background:#fff}
+  .svc .num{font-family:'Cormorant Garamond';font-style:italic;font-size:13px;color:var(--bronze);letter-spacing:.04em}
+  .svc h3{font-family:'Cormorant Garamond';font-weight:500;font-size:28px;line-height:1.08;color:var(--bronze-ink);margin-top:auto}
+  .svc p{font-size:13.5px;line-height:1.55;color:var(--ink-soft);font-weight:300}
+  .svc .foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe-400);padding-top:14px;border-top:1px solid var(--line-soft);margin-top:8px}
+  .svc .foot .arr{transition:transform .25s;font-size:18px;color:var(--bronze)}
+  .svc:hover .foot .arr{transform:translateX(4px)}
+  .svc.featured{background:var(--bronze-ink);color:#fff}
+  .svc.featured h3,.svc.featured .num,.svc.featured .foot{color:var(--glow-soft)}
+  .svc.featured p{color:rgba(255,255,255,.8)}
+  .svc.featured .foot{border-color:rgba(255,255,255,.15)}
+  .svc.featured .tag{position:absolute;top:22px;right:22px;background:var(--glow);color:var(--bronze-ink);font-size:10px;letter-spacing:.2em;padding:4px 10px;border-radius:999px;text-transform:uppercase;font-weight:600}
+
+  /* =================================================================
+     PROOF band
+  ================================================================== */
+  .proof{background:var(--bronze-ink);color:#fff;padding:80px 0}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;align-items:start}
+  @media(max-width:860px){.proof-grid{grid-template-columns:repeat(2,1fr)}}
+  .proof-item{border-top:1px solid rgba(235,201,149,.2);padding-top:22px}
+  .proof-item .num{font-family:'Cormorant Garamond';font-size:64px;line-height:1;color:var(--glow-soft);font-weight:400;margin-bottom:10px;letter-spacing:-.02em}
+  .proof-item .num sup{font-size:24px;vertical-align:top;color:var(--glow);margin-left:2px;font-style:italic}
+  .proof-item .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);line-height:1.5}
+
+  /* =================================================================
+     VOICES — testimonials carousel
+  ================================================================== */
+  .voices{background:var(--bg-warm)}
+  .voice-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:60px;align-items:center}
+  @media(max-width:900px){.voice-wrap{grid-template-columns:1fr;gap:40px}}
+  .quote{font-family:'Cormorant Garamond';font-weight:400;font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.25;color:var(--bronze-ink);text-wrap:pretty;letter-spacing:-.005em;transition:opacity .4s}
+  .quote::before{content:"“";font-style:normal;font-size:1em;color:var(--bronze);margin-right:.05em}
+  .quote::after{content:"”";font-style:normal;color:var(--bronze)}
+  .voice-meta{display:flex;flex-direction:column;gap:18px}
+  .voice-author{display:flex;align-items:center;gap:14px}
+  .voice-author .av{width:52px;height:52px;border-radius:999px;background:linear-gradient(135deg,var(--taupe-100),var(--taupe-300));display:grid;place-items:center;color:#fff;font-family:'Cormorant Garamond';font-size:22px;font-weight:500}
+  .voice-author .meta .nm{font-size:14px;font-weight:500;color:var(--ink)}
+  .voice-author .meta .pt{font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .stars{color:var(--glow);letter-spacing:3px;font-size:14px}
+  .voice-nav{display:flex;gap:10px;padding-top:18px;border-top:1px solid var(--line-soft)}
+  .voice-nav button{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;transition:all .2s}
+  .voice-nav button:hover{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+  .voice-dots{display:flex;gap:6px;align-items:center;margin-left:auto}
+  .voice-dots span{width:18px;height:2px;background:var(--line);transition:background .25s, width .25s}
+  .voice-dots span.on{background:var(--bronze);width:28px}
+
+  /* =================================================================
+     CONSULT BAND (secondary CTA)
+  ================================================================== */
+  .consult-band{background:var(--bg);padding:40px 0 140px}
+  .consult-card{
+    position:relative;overflow:hidden;border-radius:28px;
+    padding:72px 64px;
+    background:
+      radial-gradient(80% 120% at 15% 20%, rgba(235,201,149,.35) 0%, transparent 60%),
+      linear-gradient(135deg,var(--taupe-200) 0%, var(--taupe-400) 100%);
+    color:#fff;
+    display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;
+  }
+  @media(max-width:860px){.consult-card{padding:48px 28px;grid-template-columns:1fr;gap:28px}}
+  .consult-card h2{font-family:'Cormorant Garamond';font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.015em;text-wrap:pretty;margin-bottom:16px}
+  .consult-card h2 em{font-style:italic;color:var(--glow-soft)}
+  .consult-card p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.9);font-weight:300;max-width:480px}
+  .consult-card .btn-primary{background:#fff;color:var(--bronze-ink);padding:20px 28px}
+  .mini-form{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:22px;display:grid;gap:10px}
+  .mini-form .row{display:grid;gap:6px}
+  .mini-form label{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+  .mini-form input, .mini-form select{
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+    padding:12px 14px;border-radius:10px;color:#fff;font:inherit;font-size:14px;
+    outline:none;transition:border-color .2s,background .2s;
+  }
+  .mini-form input::placeholder{color:rgba(255,255,255,.6)}
+  .mini-form input:focus,.mini-form select:focus{border-color:#fff;background:rgba(255,255,255,.22)}
+  .mini-form select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='white' d='M6 8L2 4h8z'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+  .mini-form button{background:#fff;color:var(--bronze-ink);padding:14px;border-radius:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-top:4px;transition:transform .2s}
+  .mini-form button:hover{transform:translateY(-1px)}
+
+  /* =================================================================
+     FOOTER
+  ================================================================== */
+  footer{background:#1B130D;color:rgba(255,255,255,.75);padding:80px 0 40px}
+  .ft-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+  @media(max-width:860px){.ft-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  .ft-col h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--glow-soft);margin-bottom:16px;font-weight:500}
+  .ft-col ul{list-style:none;display:grid;gap:10px}
+  .ft-col a{font-size:13.5px;color:rgba(255,255,255,.75);transition:color .2s}
+  .ft-col a:hover{color:var(--glow-soft)}
+  .ft-brand .mark{font-family:'Cormorant Garamond';font-style:italic;font-size:36px;color:#fff;font-weight:500;line-height:1;margin-bottom:4px}
+  .ft-brand .sub{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--glow-soft);margin-bottom:18px}
+  .ft-brand p{font-size:13px;line-height:1.6;max-width:280px}
+  .ft-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:11.5px;letter-spacing:.12em;color:rgba(255,255,255,.45);flex-wrap:wrap;gap:14px}
+
+  /* =================================================================
+     MODAL — booking consultation
+  ================================================================== */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:100;background:rgba(20,12,6,.6);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:24px;
+    opacity:0;transition:opacity .3s;
+  }
+  .modal-backdrop.on{display:flex;opacity:1}
+  .modal{
+    background:#fff;border-radius:22px;max-width:920px;width:100%;
+    display:grid;grid-template-columns:360px 1fr;overflow:hidden;
+    box-shadow:0 60px 120px -30px rgba(0,0,0,.4);
+    transform:translateY(12px) scale(.98);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);
+    max-height:92vh;
+  }
+  .modal-backdrop.on .modal{transform:none}
+  @media(max-width:780px){.modal{grid-template-columns:1fr;max-height:90vh;overflow:auto}}
+  .modal-aside{
+    background:linear-gradient(180deg,var(--bronze-ink) 0%, #2E1F14 100%);
+    color:#fff;padding:40px 32px;position:relative;overflow:hidden;
+  }
+  .modal-aside::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 40% at 50% 100%, rgba(235,201,149,.25) 0%, transparent 70%);
+  }
+  .modal-aside .mono-label{color:var(--glow);margin-bottom:16px;display:block;position:relative}
+  .modal-aside h3{font-family:'Cormorant Garamond';font-weight:400;font-size:34px;line-height:1.05;margin-bottom:14px;position:relative}
+  .modal-aside h3 em{font-style:italic;color:var(--glow-soft)}
+  .modal-aside p{font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.75);position:relative;margin-bottom:24px}
+  .modal-aside ul{list-style:none;display:grid;gap:12px;position:relative}
+  .modal-aside ul li{font-size:13px;display:flex;gap:10px;align-items:flex-start;color:rgba(255,255,255,.85)}
+  .modal-aside ul li .tk{width:16px;height:16px;border-radius:999px;background:var(--glow);color:var(--bronze-ink);display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+  .modal-aside ul li .tk svg{width:9px;height:9px}
+
+  .modal-body{padding:40px 36px;position:relative;overflow:auto}
+  .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:999px;background:var(--bg-warm);display:grid;place-items:center;transition:background .2s}
+  .modal-close:hover{background:var(--taupe-100)}
+  .stepper{display:flex;gap:8px;margin-bottom:24px}
+  .stepper .step{flex:1;height:3px;border-radius:4px;background:var(--line-soft);transition:background .3s}
+  .stepper .step.on{background:var(--bronze)}
+  .form-title{font-family:'Cormorant Garamond';font-size:26px;font-weight:500;color:var(--bronze-ink);margin-bottom:6px}
+  .form-sub{font-size:13px;color:var(--ink-soft);margin-bottom:24px}
+
+  .field{display:grid;gap:6px;margin-bottom:14px}
+  .field label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+  .field input,.field select,.field textarea{
+    background:var(--bg);border:1px solid var(--line-soft);padding:12px 14px;border-radius:10px;
+    font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s,background .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--bronze);background:#fff}
+  .field textarea{resize:vertical;min-height:84px}
+  .field.half{grid-template-columns:1fr}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:12.5px;color:var(--ink-soft);cursor:pointer;transition:all .2s;font-weight:500;
+  }
+  .chip:hover{border-color:var(--bronze);color:var(--bronze)}
+  .chip.on{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+
+  .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .time{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px;text-align:center;cursor:pointer;transition:all .2s;background:#fff}
+  .time:hover{border-color:var(--bronze);color:var(--bronze)}
+  .time.on{background:var(--bronze-ink);color:#fff;border-color:var(--bronze-ink)}
+  .time.off{opacity:.35;pointer-events:none;text-decoration:line-through}
+
+  .modal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft);gap:12px}
+  .btn-submit{background:var(--bronze-ink);color:#fff;padding:14px 24px;border-radius:999px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:background .2s}
+  .btn-submit:hover{background:var(--bronze)}
+  .btn-submit:disabled{opacity:.4;pointer-events:none}
+  .btn-back{color:var(--ink-soft);font-size:12.5px;letter-spacing:.08em}
+  .btn-back:hover{color:var(--bronze)}
+
+  .success{text-align:center;padding:20px 0}
+  .success .ring{width:74px;height:74px;border-radius:999px;background:var(--bronze);color:#fff;display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 0 0 8px rgba(107,74,50,.1)}
+  .success h3{font-family:'Cormorant Garamond';font-size:30px;font-weight:500;color:var(--bronze-ink);margin-bottom:10px}
+  .success p{font-size:14px;line-height:1.55;color:var(--ink-soft);max-width:360px;margin:0 auto 24px}
+  .success .recap{background:var(--bg);border-radius:12px;padding:18px 20px;text-align:left;display:grid;gap:10px;font-size:13px;color:var(--ink-soft);max-width:360px;margin:0 auto 22px}
+  .success .recap .k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe-400);display:block;margin-bottom:2px}
+  .success .recap .v{color:var(--ink);font-weight:500}
+
+  /* =================================================================
+     TWEAKS PANEL
+  ================================================================== */
+  .tweaks{
+    position:fixed;right:18px;bottom:18px;z-index:90;width:280px;
+    background:rgba(27,19,13,.92);backdrop-filter:blur(14px);color:#fff;
+    border-radius:16px;padding:18px;box-shadow:0 25px 60px -20px rgba(0,0,0,.5);
+    display:none;border:1px solid rgba(235,201,149,.18);
+  }
+  .tweaks.on{display:block}
+  .tweaks h4{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--glow-soft);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .tweaks h4 .x{cursor:pointer;opacity:.6}
+  .tweaks .tw-row{margin-bottom:14px}
+  .tweaks .tw-row:last-child{margin-bottom:0}
+  .tweaks label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);display:block;margin-bottom:6px}
+  .tweaks .opts{display:flex;gap:6px;flex-wrap:wrap}
+  .tweaks .opt{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);font-size:11px;text-align:center;cursor:pointer;transition:all .2s;color:rgba(255,255,255,.85)}
+  .tweaks .opt:hover{background:rgba(255,255,255,.12)}
+  .tweaks .opt.on{background:var(--glow);color:var(--bronze-ink);border-color:var(--glow);font-weight:600}
+
+  /* hero variant tokens */
+  .hero[data-variant="editorial"] .hero-copy h1{font-size:clamp(56px,8vw,130px);letter-spacing:-.025em}
+  .hero[data-variant="editorial"] .offer-card{display:none}
+  .hero[data-variant="editorial"] .hero-inner{grid-template-columns:1fr;align-items:center}
+  .hero[data-variant="editorial"] .hero-copy{max-width:960px;margin:0 auto;text-align:center}
+  .hero[data-variant="editorial"] .hero-copy p.lede{margin-left:auto;margin-right:auto}
+  .hero[data-variant="editorial"] .hero-ctas{justify-content:center}
+
+  /* hero-frame + offer-chip are split-only; hide elsewhere */
+  .hero-frame, .offer-chip{display:none}
+
+  /* SPLIT variant forces the topbar to render in its "scrolled" (dark) treatment
+     from page load, since there's no dark hero photo beneath it. */
+  body[data-hero="split"] .topbar{background:rgba(247,241,234,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line-soft)}
+  body[data-hero="split"] .topbar .lockup{color:var(--bronze-ink)}
+  body[data-hero="split"] .topbar .nav a{color:var(--ink-soft)}
+  body[data-hero="split"] .topbar .nav-cta{border-color:var(--bronze);color:var(--bronze-ink)}
+  body[data-hero="split"] .topbar .nav-cta:hover{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+  body[data-hero="split"] .topbar .lang-toggle{background:rgba(107,74,50,.06);border-color:var(--line)}
+  body[data-hero="split"] .topbar .lang-toggle button{color:var(--ink-soft)}
+  body[data-hero="split"] .topbar .lang-toggle button.on{background:var(--bronze);color:#fff}
+  body[data-hero="split"] .topbar .lang-toggle button:hover:not(.on){color:var(--bronze)}
+
+  /* SPLIT — warm cream canvas on left, framed photo on right */
+  .hero[data-variant="split"]{
+    min-height:auto;
+    background:
+      /* warm candlelight bloom — upper left */
+      radial-gradient(55% 55% at 8% 18%, rgba(235,201,149,.42) 0%, rgba(235,201,149,.18) 35%, transparent 65%),
+      /* second soft bloom — lower left for depth */
+      radial-gradient(40% 40% at 2% 85%, rgba(201,154,93,.18) 0%, transparent 60%),
+      /* vertical architectural "wall panels" hairlines — left half only */
+      linear-gradient(90deg, transparent 0%, transparent 18%, rgba(107,74,50,.055) 18%, rgba(107,74,50,.055) calc(18% + 1px), transparent calc(18% + 1px), transparent 38%, rgba(107,74,50,.055) 38%, rgba(107,74,50,.055) calc(38% + 1px), transparent calc(38% + 1px), transparent 56%),
+      /* base cream */
+      linear-gradient(180deg,var(--bg) 0%, var(--bg-warm) 100%);
+    color:var(--bronze-ink);
+    overflow:hidden;
+  }
+  /* giant watermark É behind copy — subtle, never overlaps text */
+  .hero[data-variant="split"]::before{
+    content:"É";
+    position:absolute;right:-4%;bottom:-12%;
+    font-family:'Cormorant Garamond';font-style:italic;font-weight:400;
+    font-size:clamp(180px,22vw,320px);line-height:.8;
+    color:transparent;
+    -webkit-text-stroke:1px rgba(107,74,50,.05);
+    pointer-events:none;z-index:0;
+    letter-spacing:-.04em;
+  }
+  /* hairline ornament + numeral stack left of copy */
+  .hero[data-variant="split"] .hero-copy{position:relative;z-index:1;padding-left:60px}
+  .hero[data-variant="split"] .hero-copy::before{
+    content:"";position:absolute;left:24px;top:4px;bottom:22%;
+    width:1px;background:linear-gradient(180deg, transparent, var(--bronze) 15%, var(--bronze) 85%, transparent);
+    opacity:.55;
+  }
+  .hero[data-variant="split"] .hero-copy::after{
+    content:"01";
+    position:absolute;left:12px;top:-2px;
+    font-family:'Cormorant Garamond';font-style:italic;font-size:18px;font-weight:500;
+    color:var(--bronze);
+    background:var(--bg);
+    padding:2px 4px;
+  }
+  .hero[data-variant="split"] .hero-media{position:relative;inset:auto;z-index:auto;display:none}
+  .hero[data-variant="split"] .hero-scrim{display:none}
+  .hero[data-variant="split"] .hero-inner{
+    min-height:auto;
+    align-items:center;
+    padding:132px 40px 88px;
+    gap:80px;
+  }
+  .hero[data-variant="split"] .hero-copy{color:var(--bronze-ink);max-width:640px}
+  .hero[data-variant="split"] .hero-copy h1{color:var(--bronze-ink);font-size:clamp(40px,5.4vw,80px)}
+  .hero[data-variant="split"] .hero-copy h1 em{color:var(--bronze)}
+  .hero[data-variant="split"] .hero-copy h1 .pound{background:linear-gradient(180deg,var(--bronze-ink) 0%, var(--bronze) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero[data-variant="split"] .hero-copy p.lede{color:var(--ink-soft)}
+  .hero[data-variant="split"] .hero-copy .badge{background:rgba(107,74,50,.06);color:var(--bronze);border-color:var(--line)}
+  .hero[data-variant="split"] .hero-copy .badge .dot{background:var(--bronze)}
+  .hero[data-variant="split"] .btn-primary{background:var(--bronze-ink);color:#fff;box-shadow:0 18px 40px -16px rgba(107,74,50,.5)}
+  .hero[data-variant="split"] .btn-primary:hover{background:var(--bronze)}
+  .hero[data-variant="split"] .btn-ghost{color:var(--bronze);border-color:var(--bronze);background:transparent;backdrop-filter:none}
+  .hero[data-variant="split"] .btn-ghost:hover{background:var(--bronze);color:#fff}
+  .hero[data-variant="split"] .topbar-ref{color:var(--bronze-ink)}
+
+  /* framed photo column + floating feature pills */
+  .hero[data-variant="split"] .hero-frame{
+    display:block;
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:24px;
+    overflow:visible;
+    background:var(--taupe-100);
+    z-index:1;
+  }
+  .hero[data-variant="split"] .hero-frame > img{
+    width:100%;height:100%;object-fit:cover;object-position:65% 38%;
+    display:block;border-radius:24px;
+    box-shadow:0 50px 90px -30px rgba(20,12,6,.35), 0 0 0 1px rgba(107,74,50,.08);
+  }
+  .hero[data-variant="split"] .hero-frame::before{
+    content:"";position:absolute;inset:0;border-radius:24px;
+    background:linear-gradient(180deg, transparent 55%, rgba(20,12,6,.45) 100%);
+    pointer-events:none;
+  }
+  /* floating pill — top-right corner */
+  .hero-pill{
+    position:absolute;z-index:3;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 14px 10px 12px;border-radius:999px;
+    background:rgba(255,252,247,.96);
+    color:var(--bronze-ink);
+    box-shadow:0 18px 40px -18px rgba(20,12,6,.4), 0 0 0 1px rgba(107,74,50,.08);
+    font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+    backdrop-filter:blur(8px);
+  }
+  .hero-pill .ico{width:22px;height:22px;border-radius:999px;background:var(--bronze);color:#fff;display:grid;place-items:center}
+  .hero-pill .ico svg{width:12px;height:12px}
+  .hero-pill-tr{top:-16px;right:8px;transform:rotate(2deg)}
+  .hero-pill-ml{top:46%;left:-18px;transform:rotate(-3deg);background:var(--bronze-ink);color:#fff}
+  .hero-pill-ml .ico{background:var(--glow);color:var(--bronze-ink)}
+  .hero[data-variant="split"] .offer-card{display:none}
+  /* inline offer chip anchored to framed photo */
+  .hero[data-variant="split"] .offer-chip{
+    display:grid;
+    position:absolute;left:18px;right:18px;bottom:18px;
+    grid-template-columns:1fr auto auto;gap:18px;align-items:center;
+    padding:14px 14px 14px 20px;border-radius:14px;
+    background:rgba(255,252,247,.96);
+    backdrop-filter:blur(12px);
+    color:var(--bronze-ink);
+    box-shadow:0 18px 40px -18px rgba(20,12,6,.45), 0 0 0 1px rgba(107,74,50,.08);
+  }
+  .hero[data-variant="split"] .offer-chip .chip-label{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);margin-bottom:4px}
+  .hero[data-variant="split"] .offer-chip .chip-title{font-family:'Cormorant Garamond';font-size:18px;line-height:1.15;font-weight:500;color:var(--bronze-ink)}
+  .hero[data-variant="split"] .offer-chip .chip-price{display:flex;align-items:baseline;gap:6px;padding-right:4px;border-right:1px solid var(--line-soft);padding-right:16px}
+  .hero[data-variant="split"] .offer-chip .chip-price .strike{font-size:13px;color:var(--taupe-300);text-decoration:line-through}
+  .hero[data-variant="split"] .offer-chip .chip-price .free{font-family:'Cormorant Garamond';font-size:26px;line-height:1;color:var(--bronze-ink);font-weight:500;font-style:italic}
+  .hero[data-variant="split"] .offer-chip .chip-cta{padding:12px 18px;font-size:11px;letter-spacing:.16em;background:var(--bronze-ink);color:#fff;box-shadow:0 10px 24px -10px rgba(107,74,50,.5)}
+  .hero[data-variant="split"] .offer-chip .chip-cta:hover{background:var(--bronze)}
+  .hero[data-variant="split"] .hero-strip{background:var(--bg);color:var(--ink-soft);border-top:1px solid var(--line-soft);backdrop-filter:none}
+  .hero[data-variant="split"] .hero-strip .divider{background:var(--line)}
+  @media(max-width:900px){
+    /* split hero — mobile: stack copy → frame → strip */
+    .hero[data-variant="split"] .hero-inner{
+      padding:110px 22px 36px;
+      gap:36px;
+      grid-template-columns:1fr;
+    }
+    .hero[data-variant="split"]::before{
+      font-size:clamp(220px,65vw,340px);
+      top:6%;left:-12%;
+    }
+    .hero[data-variant="split"] .hero-copy{padding-left:52px;max-width:none}
+    .hero[data-variant="split"] .hero-copy::before{left:18px;bottom:0}
+    .hero[data-variant="split"] .hero-copy::after{left:2px;font-size:13px}
+    .hero[data-variant="split"] .hero-copy h1{font-size:clamp(36px,9.5vw,56px)}
+    .hero[data-variant="split"] .hero-copy p.lede{font-size:15px;margin-bottom:26px}
+    .hero[data-variant="split"] .hero-ctas{gap:10px}
+    .hero[data-variant="split"] .hero-ctas .btn{padding:15px 20px;font-size:11.5px;letter-spacing:.16em}
+    .hero[data-variant="split"] .hero-frame{aspect-ratio:4/5;max-width:440px;margin:0 auto;width:100%}
+    .hero-pill-tr{top:-12px;right:-8px;font-size:10.5px;padding:8px 12px 8px 10px}
+    .hero-pill-ml{top:auto;bottom:34%;left:-10px;font-size:10.5px;padding:8px 12px 8px 10px}
+    .hero[data-variant="split"] .offer-chip{
+      left:12px;right:12px;bottom:12px;
+      position:absolute;
+      grid-template-columns:1fr auto;grid-template-rows:auto auto;
+      padding:12px 12px 12px 16px;gap:10px 14px;
+    }
+    .hero[data-variant="split"] .offer-chip .chip-copy{grid-column:1 / -1}
+    .hero[data-variant="split"] .offer-chip .chip-title{font-size:15px}
+    .hero[data-variant="split"] .offer-chip .chip-price{border:none;padding:0}
+    .hero[data-variant="split"] .offer-chip .chip-price .free{font-size:22px}
+    .hero[data-variant="split"] .offer-chip .chip-cta{padding:10px 14px;font-size:10.5px;letter-spacing:.14em}
+    .hero[data-variant="split"] .hero-strip{padding:12px 18px;font-size:10px;gap:10px;justify-content:center}
+    .hero[data-variant="split"] .hero-strip .item:nth-child(n+5){display:none}
+    .hero[data-variant="split"] .hero-strip .divider{display:none}
+  }
+  @media(max-width:520px){
+    .hero[data-variant="split"] .hero-strip .item:nth-child(n+3){display:none}
+    .hero-pill-tr{right:8px}
+    .hero-pill-ml{display:none}
+  }
+
+  /* density tweak */
+  body[data-density="cozy"] section{padding:150px 0}
+  body[data-density="tight"] section{padding:90px 0}
+
+  /* utility */
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar" id="topbar">
+  <a href="#" class="lockup" aria-label="Élite Med Spa">
+    <div>
+      <div class="mark">Élite</div>
+      <div class="sub">· Med Spa ·</div>
+    </div>
+  </a>
+  <nav class="nav">
+    <a href="#program" data-i18n="nav.program">Weight Loss</a>
+    <a href="#services" data-i18n="nav.services">Treatments</a>
+    <a href="#voices" data-i18n="nav.voices">Results</a>
+    <a href="#visit" data-i18n="nav.visit">Visit</a>
+  </nav>
+  <div class="top-right">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+    <button class="nav-cta" data-open-modal data-i18n="nav.cta">Book Consultation</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero" data-variant="split">
+  <div class="hero-media">
+    <img src="assets/spa-interior.jpg" alt="Élite Med Spa reception with curved bouclé sofa under warm wall-washer lighting" />
+  </div>
+  <div class="hero-scrim"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="badge"><span class="dot"></span> <span data-i18n="hero.badge">Now enrolling · Spring 2026</span></div>
+      <h1 data-i18n-html="hero.h1">
+        Lose <span class="pound">15&nbsp;lbs</span><br/>
+        in <em>six weeks</em>,<br/>
+        gracefully.
+      </h1>
+      <p class="lede" data-i18n="hero.lede">
+        Our physician-led medical weight loss program pairs GLP-1 therapy with
+        concierge nutrition, body contouring and weekly vitality labs — designed
+        to reshape how you feel, not just how you look.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-open-modal>
+          <span data-i18n="hero.ctaPrimary">Claim Free Consultation</span> <span class="arrow">→</span>
+        </button>
+        <a href="#program" class="btn btn-ghost" data-i18n="hero.ctaGhost">Explore the program</a>
+      </div>
+    </div>
+
+    <!-- framed photo (split variant) -->
+    <div class="hero-frame" aria-hidden="true">
+      <img src="assets/spa-interior.jpg" alt="" />
+      <!-- floating feature pills -->
+      <div class="hero-pill hero-pill-tr">
+        <span class="ico"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6l2 2 4-5"/></svg></span>
+        <span>GLP-1 · Physician-led</span>
+      </div>
+      <div class="hero-pill hero-pill-ml">
+        <span class="ico"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10V4M6 10V2M10 10V6"/></svg></span>
+        <span>InBody 570 tracking</span>
+      </div>
+      <!-- offer chip (compact, only visible in split) -->
+      <aside class="offer-chip" aria-label="Free consultation offer">
+        <div class="chip-copy">
+          <div class="chip-label" data-i18n="offer.limited">Limited to 40 guests</div>
+          <div class="chip-title" data-i18n="offer.chipTitle">Weight Loss Consultation</div>
+        </div>
+        <div class="chip-price">
+          <span class="strike">$275</span>
+          <span class="free" data-i18n="offer.priceWord">Free</span>
+        </div>
+        <button class="btn btn-primary chip-cta" data-open-modal>
+          <span data-i18n="offer.chipCta">Reserve</span> <span class="arrow">→</span>
+        </button>
+      </aside>
+    </div>
+
+    <!-- offer card (used by default/editorial variants) -->
+    <aside class="offer-card" aria-label="Free consultation offer">
+      <div class="label">
+        <span class="mono-label" data-i18n="offer.limited">Limited to 40 guests</span>
+        <span class="line"></span>
+      </div>
+      <h3 data-i18n-html="offer.title">The Élite Weight<br/>Loss Consultation</h3>
+      <p class="sub" data-i18n="offer.sub">A 60-minute medical intake with our nurse practitioner: InBody scan, lab screening and a custom GLP-1 protocol.</p>
+      <div class="price-row">
+        <div class="price"><span class="strike">$275</span><span data-i18n="offer.priceWord">Free</span></div>
+        <div class="price-meta" data-i18n-html="offer.priceMeta">through<br/>Apr 30, 2026</div>
+      </div>
+      <ul class="offer-feats">
+        <li><span class="tick"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="offer.feat1">Physician-supervised semaglutide &amp; tirzepatide</span></li>
+        <li><span class="tick"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="offer.feat2">InBody 570 composition analysis</span></li>
+        <li><span class="tick"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="offer.feat3">Full metabolic &amp; hormone panel included</span></li>
+      </ul>
+      <button class="btn btn-primary" data-open-modal><span data-i18n="offer.cta">Reserve your slot</span> <span class="arrow">→</span></button>
+      <div class="fine" data-i18n="offer.fine">No cost, no obligation · HSA/FSA accepted</div>
+    </aside>
+  </div>
+
+  <!-- bottom strip -->
+  <div class="hero-strip">
+    <div class="item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.76 3.57L12.7 5.14 9.85 7.91l.67 3.95L7 10l-3.52 1.86.67-3.95L1.3 5.14l3.94-.57L7 1z" fill="currentColor"/></svg>
+      <span data-i18n="strip.reviews">4.9 · 840+ reviews</span>
+    </div>
+    <span class="divider"></span>
+    <div class="item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 1v12M1 7h12"/></svg>
+      <span data-i18n="strip.director">Physician Medical Director</span>
+    </div>
+    <span class="divider"></span>
+    <div class="item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="3" width="12" height="10" rx="1"/><path d="M1 6h12M4 1v3M10 1v3"/></svg>
+      <span data-i18n="strip.appts">Same-week appointments</span>
+    </div>
+    <span class="divider"></span>
+    <div class="item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7a5 5 0 0110 0c0 3.5-5 6-5 6s-5-2.5-5-6z"/><circle cx="7" cy="7" r="1.5"/></svg>
+      <span data-i18n="strip.loc">Scottsdale · 7640 E Redfield Rd</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="program-grid">
+      <div class="program-visual">
+        <div class="placeholder" data-i18n-html="program.placeholder">
+          [ editorial portrait · candid<br/>of guest mid-program, natural light,<br/>neutral linen robe, warm taupe backdrop ]
+        </div>
+        <div class="stat">
+          <div class="num">12.4%</div>
+          <div class="txt">
+            <strong data-i18n="program.statTitle">Avg. body-weight reduction</strong>
+            <span data-i18n="program.statBody">Across 312 guests completing the 12-week protocol (2024–25).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-copy">
+        <span class="mono-label" data-i18n="program.eyebrow">· The Program ·</span>
+        <h2 data-i18n-html="program.h2">A weight loss journey <em>built around you</em> — not a prescription in a plastic bag.</h2>
+        <p class="lede" data-i18n="program.lede">
+          Most GLP-1 clinics hand you a pen and a phone number. We pair yours with
+          a private nurse, a kitchen plan, and a body that actually feels better by week three.
+        </p>
+
+        <div class="phases">
+          <div class="phase">
+            <div class="wk" data-i18n="program.wk1">Wk 1</div>
+            <div class="nm"><span data-i18n="program.p1t">Medical Intake &amp; Baseline</span><small data-i18n="program.p1s">Labs, InBody 570, hormone panel, injection training.</small></div>
+            <div class="tag" data-i18n="program.tag1">Clinical</div>
+          </div>
+          <div class="phase">
+            <div class="wk" data-i18n="program.wk2">Wk 2–6</div>
+            <div class="nm"><span data-i18n="program.p2t">Titration &amp; Nutrition</span><small data-i18n="program.p2s">Weekly check-ins with your RN. Custom macro plan from our chef-dietician.</small></div>
+            <div class="tag" data-i18n="program.tag2">Guided</div>
+          </div>
+          <div class="phase">
+            <div class="wk" data-i18n="program.wk3">Wk 6–10</div>
+            <div class="nm"><span data-i18n="program.p3t">Body Contouring Add-Ons</span><small data-i18n="program.p3s">Optional EmSculpt, lymphatic drainage, skin-tightening RF.</small></div>
+            <div class="tag" data-i18n="program.tag3">Aesthetic</div>
+          </div>
+          <div class="phase">
+            <div class="wk" data-i18n="program.wk4">Wk 12</div>
+            <div class="nm"><span data-i18n="program.p4t">Maintenance Protocol</span><small data-i18n="program.p4s">Taper plan, 6-month follow-up and long-term vitality program.</small></div>
+            <div class="tag" data-i18n="program.tag4">Maintain</div>
+          </div>
+        </div>
+
+        <div class="program-cta">
+          <button class="btn btn-dark" data-open-modal><span data-i18n="program.cta">Start with a free consult</span> <span class="arrow">→</span></button>
+          <a href="#services" class="btn-text" data-i18n="program.ctaText">Download program brochure →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n-html="svc.h2">Every treatment, delivered with <em>the same quiet care</em>.</h2>
+      <p data-i18n="svc.lede">From medically-supervised weight loss to regenerative aesthetics, each service is performed by a licensed provider and tailored to your skin, body and story.</p>
+    </div>
+
+    <div class="svc-grid">
+      <div class="svc featured">
+        <span class="tag" data-i18n="svc.flagship">Flagship</span>
+        <span class="num">No. 01</span>
+        <h3 data-i18n-html="svc.t1">Medical<br/>Weight Loss</h3>
+        <p data-i18n="svc.d1">GLP-1 therapy, metabolic labs, InBody tracking and concierge nutrition.</p>
+        <div class="foot"><span data-i18n="svc.p1">From $249/mo</span><span class="arr">→</span></div>
+      </div>
+      <div class="svc">
+        <span class="num">No. 02</span>
+        <h3 data-i18n-html="svc.t2">EmSculpt NEO<br/>Body Contouring</h3>
+        <p data-i18n="svc.d2">Build muscle and eliminate fat in the same 30-minute session.</p>
+        <div class="foot"><span data-i18n="svc.p2">From $750/session</span><span class="arr">→</span></div>
+      </div>
+      <div class="svc">
+        <span class="num">No. 03</span>
+        <h3 data-i18n-html="svc.t3">Botox &amp; Dermal<br/>Fillers</h3>
+        <p data-i18n="svc.d3">Natural-movement injectables by our board-certified nurse injectors.</p>
+        <div class="foot"><span data-i18n="svc.p3">From $13/unit</span><span class="arr">→</span></div>
+      </div>
+      <div class="svc">
+        <span class="num">No. 04</span>
+        <h3 data-i18n-html="svc.t4">Morpheus8<br/>Skin Resurfacing</h3>
+        <p data-i18n="svc.d4">RF microneedling for tone, texture and the subtlest lift.</p>
+        <div class="foot"><span data-i18n="svc.p4">From $1,200</span><span class="arr">→</span></div>
+      </div>
+      <div class="svc">
+        <span class="num">No. 05</span>
+        <h3 data-i18n-html="svc.t5">Hydrafacial<br/>Signature</h3>
+        <p data-i18n="svc.d5">Deep cleanse, gentle exfoliation, and a custom serum infusion.</p>
+        <div class="foot"><span data-i18n="svc.p5">From $225</span><span class="arr">→</span></div>
+      </div>
+      <div class="svc">
+        <span class="num">No. 06</span>
+        <h3 data-i18n-html="svc.t6">IV Therapy<br/>&amp; NAD+</h3>
+        <p data-i18n="svc.d6">Hydration, immunity and cellular-repair drips, in a private suite.</p>
+        <div class="foot"><span data-i18n="svc.p6">From $165</span><span class="arr">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof">
+  <div class="wrap">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="num">12<sup>%</sup></div>
+        <div class="lbl" data-i18n-html="proof.l1">Average weight loss<br/>at 12 weeks</div>
+      </div>
+      <div class="proof-item">
+        <div class="num">2,400<sup>+</sup></div>
+        <div class="lbl" data-i18n-html="proof.l2">Guests on the<br/>Élite weight loss program</div>
+      </div>
+      <div class="proof-item">
+        <div class="num">4.9<sup>★</sup></div>
+        <div class="lbl" data-i18n-html="proof.l3">Google rating<br/>across 840 reviews</div>
+      </div>
+      <div class="proof-item">
+        <div class="num">11<sup>yr</sup></div>
+        <div class="lbl" data-i18n-html="proof.l4">Of physician-led<br/>aesthetic medicine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="voices" id="voices">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n-html="voices.h2">Guests, <em>in their own words</em>.</h2>
+      <p data-i18n="voices.lede">We don't chase scale numbers — we chase the moment a client catches their reflection and smiles. Here are a few of them.</p>
+    </div>
+
+    <div class="voice-wrap">
+      <div>
+        <p class="quote" id="quote">I'd tried every program, every app. Élite was the first place that treated my weight loss like medicine — and treated me like a person. 22 pounds and a closet I actually love.</p>
+      </div>
+      <div class="voice-meta">
+        <div class="voice-author">
+          <div class="av" id="voice-av">M</div>
+          <div class="meta">
+            <div class="nm" id="voice-nm">Maren L.</div>
+            <div class="pt" id="voice-pt">Weight Loss · 4 months in</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="voice-nav">
+          <button id="vPrev" aria-label="Previous testimonial"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2L4 7l5 5"/></svg></button>
+          <button id="vNext" aria-label="Next testimonial"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2l5 5-5 5"/></svg></button>
+          <div class="voice-dots" id="vDots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULT BAND -->
+<section class="consult-band" id="visit">
+  <div class="wrap">
+    <div class="consult-card">
+      <div>
+        <span class="mono-label" style="color:var(--glow-soft)" data-i18n="consult.eyebrow">· Complimentary Consultation ·</span>
+        <h2 style="margin-top:14px" data-i18n-html="consult.h2">Start your <em>transformation</em> with a 60-minute consult, on us.</h2>
+        <p data-i18n="consult.body">Tell us when works for you. Our concierge will confirm within the hour and send over a short health intake so we can make the most of your visit.</p>
+        <div style="margin-top:22px"><button class="btn btn-primary" data-open-modal><span data-i18n="consult.cta">Book full consultation</span> <span class="arrow">→</span></button></div>
+      </div>
+      <form class="mini-form" id="miniForm" onsubmit="event.preventDefault(); window.__openModalWithName(this.name.value, this.email.value, this.goal.value);">
+        <div class="row"><label data-i18n="form.name">Name</label><input required name="name" data-i18n-attr="placeholder:form.namePh" placeholder="Your full name"></div>
+        <div class="row"><label data-i18n="form.email">Email</label><input required name="email" type="email" placeholder="you@example.com"></div>
+        <div class="row"><label data-i18n="form.goal">Primary goal</label>
+          <select name="goal" data-i18n-options="form.goals">
+            <option>Weight loss (GLP-1 program)</option>
+            <option>Body contouring</option>
+            <option>Skin &amp; facial aesthetics</option>
+            <option>IV &amp; wellness</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <button type="submit" data-i18n="form.submit">Request consultation →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-col ft-brand">
+        <div class="mark">Élite</div>
+        <div class="sub">· Med Spa ·</div>
+        <p data-i18n="ft.blurb">Physician-led aesthetic medicine and medical weight loss, delivered in a calm, design-forward sanctuary in north Scottsdale.</p>
+      </div>
+      <div class="ft-col">
+        <h4 data-i18n="ft.h1">Treatments</h4>
+        <ul>
+          <li><a href="#" data-i18n="ft.l1a">Medical Weight Loss</a></li>
+          <li><a href="#" data-i18n="ft.l1b">Body Contouring</a></li>
+          <li><a href="#" data-i18n="ft.l1c">Injectables</a></li>
+          <li><a href="#" data-i18n="ft.l1d">Skin Resurfacing</a></li>
+          <li><a href="#" data-i18n="ft.l1e">IV Therapy</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4 data-i18n="ft.h2">Studio</h4>
+        <ul>
+          <li><a href="#" data-i18n="ft.l2a">About Élite</a></li>
+          <li><a href="#" data-i18n="ft.l2b">Meet the providers</a></li>
+          <li><a href="#" data-i18n="ft.l2c">Membership</a></li>
+          <li><a href="#" data-i18n="ft.l2d">Financing</a></li>
+          <li><a href="#" data-i18n="ft.l2e">Gift cards</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4 data-i18n="ft.h3">Visit</h4>
+        <ul>
+          <li><a href="#" data-i18n-html="ft.addr">7640 E Redfield Rd<br/>Scottsdale, AZ 85260</a></li>
+          <li><a href="tel:4805550199">(480) 555-0199</a></li>
+          <li><a href="#" data-i18n="ft.hours">Mon–Sat · 9–7</a></li>
+          <li><a href="#">@elitemedspa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div data-i18n="ft.copyright">© 2026 Élite Med Spa, PLLC · Medical Director: Dr. Anjali Rao, MD</div>
+      <div data-i18n="ft.legal">Privacy · Terms · HIPAA Notice</div>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-label="Book free consultation">
+  <div class="modal">
+    <aside class="modal-aside">
+      <span class="mono-label" data-i18n="modal.eyebrow">· Your free consultation ·</span>
+      <h3 data-i18n-html="modal.h3">60 minutes<br/>with our <em>medical team</em>.</h3>
+      <p data-i18n="modal.body">A private, no-pressure intake designed to map your goals and build the plan that fits your life.</p>
+      <ul>
+        <li><span class="tk"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="modal.li1">InBody composition scan</span></li>
+        <li><span class="tk"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="modal.li2">Custom GLP-1 protocol review</span></li>
+        <li><span class="tk"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="modal.li3">Cost &amp; insurance walkthrough</span></li>
+        <li><span class="tk"><svg viewBox="0 0 9 9"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M1 4.5L3.5 7 8 1.5"/></svg></span> <span data-i18n="modal.li4">Tour of the studio &amp; tea service</span></li>
+      </ul>
+    </aside>
+    <div class="modal-body">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l10 10M12 2L2 12"/></svg>
+      </button>
+
+      <div class="stepper"><div class="step on" data-s="1"></div><div class="step" data-s="2"></div><div class="step" data-s="3"></div></div>
+
+      <!-- step 1 -->
+      <div id="step1">
+        <div class="form-title" data-i18n="s1.title">What are you hoping to work on?</div>
+        <div class="form-sub" data-i18n="s1.sub">Pick your primary focus — you can add more during the consult.</div>
+        <div class="chip-row" id="goalChips">
+          <button type="button" class="chip on" data-goal="Weight loss (GLP-1)" data-i18n="s1.g1">Weight loss (GLP-1)</button>
+          <button type="button" class="chip" data-goal="Body contouring" data-i18n="s1.g2">Body contouring</button>
+          <button type="button" class="chip" data-goal="Injectables" data-i18n="s1.g3">Injectables</button>
+          <button type="button" class="chip" data-goal="Skin resurfacing" data-i18n="s1.g4">Skin resurfacing</button>
+          <button type="button" class="chip" data-goal="IV &amp; wellness" data-i18n="s1.g5">IV &amp; wellness</button>
+          <button type="button" class="chip" data-goal="Not sure yet" data-i18n="s1.g6">Not sure yet</button>
+        </div>
+
+        <div style="margin-top:24px">
+          <div class="form-title" style="font-size:20px" data-i18n="s1.knowTitle">Anything we should know?</div>
+          <div class="form-sub" data-i18n="s1.knowSub">Medications, medical history, goals — optional.</div>
+          <div class="field">
+            <textarea id="notes" data-i18n-attr="placeholder:s1.notesPh" placeholder="e.g. I've tried Weight Watchers twice, I'm on thyroid medication, I have a wedding in September..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <span class="btn-back" style="opacity:.4" data-i18n="s1.step">Step 1 of 3</span>
+          <button class="btn-submit" data-next="2" data-i18n="common.continue">Continue →</button>
+        </div>
+      </div>
+
+      <!-- step 2 -->
+      <div id="step2" class="hidden">
+        <div class="form-title" data-i18n="s2.title">Pick a time that works.</div>
+        <div class="form-sub" data-i18n="s2.sub">All consultations are 60 minutes at our Scottsdale studio.</div>
+
+        <div class="field">
+          <label data-i18n="s2.day">Select a day</label>
+          <div class="chip-row" id="dayChips"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="s2.times">Available times</label>
+          <div class="time-grid" id="timeGrid"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn-back" data-back="1" data-i18n="common.back">← Back</button>
+          <button class="btn-submit" data-next="3" id="toStep3" data-i18n="common.continue" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- step 3 -->
+      <div id="step3" class="hidden">
+        <div class="form-title" data-i18n="s3.title">Almost there.</div>
+        <div class="form-sub" data-i18n="s3.sub">We'll confirm by text within the hour. No credit card required.</div>
+
+        <div class="field-row">
+          <div class="field"><label data-i18n="s3.fn">First name</label><input id="fName" placeholder="Jordan"></div>
+          <div class="field"><label data-i18n="s3.ln">Last name</label><input id="lName" placeholder="Park"></div>
+        </div>
+        <div class="field"><label data-i18n="s3.email">Email</label><input id="fEmail" type="email" placeholder="jordan@example.com"></div>
+        <div class="field"><label data-i18n="s3.phone">Mobile</label><input id="fPhone" placeholder="(480) 555-0199"></div>
+        <div class="field"><label data-i18n="s3.source">How did you hear about us?</label>
+          <select id="fSource" data-i18n-options="s3.sources">
+            <option>Instagram</option><option>Google</option><option>A friend referred me</option><option>Driving by the studio</option><option>Other</option>
+          </select>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn-back" data-back="2" data-i18n="common.back">← Back</button>
+          <button class="btn-submit" id="submitBtn" data-i18n="s3.confirm">Confirm consultation ✓</button>
+        </div>
+      </div>
+
+      <!-- success -->
+      <div id="stepDone" class="hidden">
+        <div class="success">
+          <div class="ring">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+          </div>
+          <h3 data-i18n="done.title">You're on the list.</h3>
+          <p data-i18n="done.body">We've reserved your complimentary consultation. Our concierge will text you shortly to confirm.</p>
+          <div class="recap" id="recap"></div>
+          <button class="btn-submit" id="doneBtn" data-i18n="done.cta">Add to calendar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TWEAKS -->
+<div class="tweaks" id="tweaks">
+  <h4>Tweaks <span class="x" id="twClose">✕</span></h4>
+  <div class="tw-row">
+    <label>Hero layout</label>
+    <div class="opts" data-tweak="heroVariant">
+      <button class="opt" data-v="default">Overlay</button>
+      <button class="opt" data-v="editorial">Editorial</button>
+      <button class="opt" data-v="split">Split</button>
+    </div>
+  </div>
+  <div class="tw-row">
+    <label>Hero headline</label>
+    <div class="opts" data-tweak="headline">
+      <button class="opt" data-v="pounds">15 lbs / 6 weeks</button>
+      <button class="opt" data-v="feel">Feel like you again</button>
+      <button class="opt" data-v="body">Your body, finally</button>
+    </div>
+  </div>
+  <div class="tw-row">
+    <label>Offer price</label>
+    <div class="opts" data-tweak="offer">
+      <button class="opt" data-v="free">Free ($275)</button>
+      <button class="opt" data-v="ninetynine">$99 credit</button>
+    </div>
+  </div>
+  <div class="tw-row">
+    <label>Default language</label>
+    <div class="opts" data-tweak="lang">
+      <button class="opt" data-v="en">English</button>
+      <button class="opt" data-v="es">Español</button>
+    </div>
+  </div>
+  <div class="tw-row">
+    <label>Section density</label>
+    <div class="opts" data-tweak="density">
+      <button class="opt" data-v="tight">Tight</button>
+      <button class="opt" data-v="default">Default</button>
+      <button class="opt" data-v="cozy">Cozy</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ========= persisted defaults ========= */
+  const TWEAKS = /*EDITMODE-BEGIN*/{
+    "heroVariant": "split",
+    "headline": "feel",
+    "offer": "free",
+    "density": "default",
+    "lang": "en"
+  }/*EDITMODE-END*/;
+
+  /* ========= i18n dictionary ========= */
+  const I18N = {
+    en: {
+      "nav.program":"Weight Loss","nav.services":"Treatments","nav.voices":"Results","nav.visit":"Visit","nav.cta":"Book Consultation",
+      "hero.badge":"Now enrolling · Spring 2026",
+      "hero.h1":'Lose <span class="pound">15&nbsp;lbs</span><br/>in <em>six weeks</em>,<br/>gracefully.',
+      "hero.lede":"Our physician-led medical weight loss program pairs GLP-1 therapy with concierge nutrition, body contouring and weekly vitality labs — designed to reshape how you feel, not just how you look.",
+      "hero.ctaPrimary":"Claim Free Consultation","hero.ctaGhost":"Explore the program",
+      "offer.limited":"Limited to 40 guests","offer.title":"The Élite Weight<br/>Loss Consultation",
+      "offer.sub":"A 60-minute medical intake with our nurse practitioner: InBody scan, lab screening and a custom GLP-1 protocol.",
+      "offer.priceWord":"Free","offer.priceMeta":"through<br/>Apr 30, 2026",
+      "offer.feat1":"Physician-supervised semaglutide &amp; tirzepatide","offer.feat2":"InBody 570 composition analysis","offer.feat3":"Full metabolic &amp; hormone panel included",
+      "offer.cta":"Reserve your slot","offer.fine":"No cost, no obligation · HSA/FSA accepted",
+      "offer.chipTitle":"Weight Loss Consultation","offer.chipCta":"Reserve",
+      "strip.reviews":"4.9 · 840+ reviews","strip.director":"Physician Medical Director","strip.appts":"Same-week appointments","strip.loc":"Scottsdale · 7640 E Redfield Rd",
+      "program.placeholder":"[ editorial portrait · candid<br/>of guest mid-program, natural light,<br/>neutral linen robe, warm taupe backdrop ]",
+      "program.statTitle":"Avg. body-weight reduction","program.statBody":"Across 312 guests completing the 12-week protocol (2024–25).",
+      "program.eyebrow":"· The Program ·",
+      "program.h2":"A weight loss journey <em>built around you</em> — not a prescription in a plastic bag.",
+      "program.lede":"Most GLP-1 clinics hand you a pen and a phone number. We pair yours with a private nurse, a kitchen plan, and a body that actually feels better by week three.",
+      "program.wk1":"Wk 1","program.wk2":"Wk 2–6","program.wk3":"Wk 6–10","program.wk4":"Wk 12",
+      "program.p1t":"Medical Intake & Baseline","program.p1s":"Labs, InBody 570, hormone panel, injection training.",
+      "program.p2t":"Titration & Nutrition","program.p2s":"Weekly check-ins with your RN. Custom macro plan from our chef-dietician.",
+      "program.p3t":"Body Contouring Add-Ons","program.p3s":"Optional EmSculpt, lymphatic drainage, skin-tightening RF.",
+      "program.p4t":"Maintenance Protocol","program.p4s":"Taper plan, 6-month follow-up and long-term vitality program.",
+      "program.tag1":"Clinical","program.tag2":"Guided","program.tag3":"Aesthetic","program.tag4":"Maintain",
+      "program.cta":"Start with a free consult","program.ctaText":"Download program brochure →",
+      "svc.h2":"Every treatment, delivered with <em>the same quiet care</em>.",
+      "svc.lede":"From medically-supervised weight loss to regenerative aesthetics, each service is performed by a licensed provider and tailored to your skin, body and story.",
+      "svc.flagship":"Flagship",
+      "svc.t1":"Medical<br/>Weight Loss","svc.d1":"GLP-1 therapy, metabolic labs, InBody tracking and concierge nutrition.","svc.p1":"From $249/mo",
+      "svc.t2":"EmSculpt NEO<br/>Body Contouring","svc.d2":"Build muscle and eliminate fat in the same 30-minute session.","svc.p2":"From $750/session",
+      "svc.t3":"Botox &amp; Dermal<br/>Fillers","svc.d3":"Natural-movement injectables by our board-certified nurse injectors.","svc.p3":"From $13/unit",
+      "svc.t4":"Morpheus8<br/>Skin Resurfacing","svc.d4":"RF microneedling for tone, texture and the subtlest lift.","svc.p4":"From $1,200",
+      "svc.t5":"Hydrafacial<br/>Signature","svc.d5":"Deep cleanse, gentle exfoliation, and a custom serum infusion.","svc.p5":"From $225",
+      "svc.t6":"IV Therapy<br/>&amp; NAD+","svc.d6":"Hydration, immunity and cellular-repair drips, in a private suite.","svc.p6":"From $165",
+      "proof.l1":"Average weight loss<br/>at 12 weeks","proof.l2":"Guests on the<br/>Élite weight loss program","proof.l3":"Google rating<br/>across 840 reviews","proof.l4":"Of physician-led<br/>aesthetic medicine",
+      "voices.h2":"Guests, <em>in their own words</em>.","voices.lede":"We don't chase scale numbers — we chase the moment a client catches their reflection and smiles. Here are a few of them.",
+      "consult.eyebrow":"· Complimentary Consultation ·",
+      "consult.h2":"Start your <em>transformation</em> with a 60-minute consult, on us.",
+      "consult.body":"Tell us when works for you. Our concierge will confirm within the hour and send over a short health intake so we can make the most of your visit.",
+      "consult.cta":"Book full consultation",
+      "form.name":"Name","form.namePh":"Your full name","form.email":"Email","form.goal":"Primary goal","form.submit":"Request consultation →",
+      "form.goals":["Weight loss (GLP-1 program)","Body contouring","Skin & facial aesthetics","IV & wellness","Something else"],
+      "ft.blurb":"Physician-led aesthetic medicine and medical weight loss, delivered in a calm, design-forward sanctuary in north Scottsdale.",
+      "ft.h1":"Treatments","ft.l1a":"Medical Weight Loss","ft.l1b":"Body Contouring","ft.l1c":"Injectables","ft.l1d":"Skin Resurfacing","ft.l1e":"IV Therapy",
+      "ft.h2":"Studio","ft.l2a":"About Élite","ft.l2b":"Meet the providers","ft.l2c":"Membership","ft.l2d":"Financing","ft.l2e":"Gift cards",
+      "ft.h3":"Visit","ft.addr":"7640 E Redfield Rd<br/>Scottsdale, AZ 85260","ft.hours":"Mon–Sat · 9–7",
+      "ft.copyright":"© 2026 Élite Med Spa, PLLC · Medical Director: Dr. Anjali Rao, MD","ft.legal":"Privacy · Terms · HIPAA Notice",
+      "modal.eyebrow":"· Your free consultation ·","modal.h3":"60 minutes<br/>with our <em>medical team</em>.",
+      "modal.body":"A private, no-pressure intake designed to map your goals and build the plan that fits your life.",
+      "modal.li1":"InBody composition scan","modal.li2":"Custom GLP-1 protocol review","modal.li3":"Cost &amp; insurance walkthrough","modal.li4":"Tour of the studio &amp; tea service",
+      "s1.title":"What are you hoping to work on?","s1.sub":"Pick your primary focus — you can add more during the consult.",
+      "s1.g1":"Weight loss (GLP-1)","s1.g2":"Body contouring","s1.g3":"Injectables","s1.g4":"Skin resurfacing","s1.g5":"IV & wellness","s1.g6":"Not sure yet",
+      "s1.knowTitle":"Anything we should know?","s1.knowSub":"Medications, medical history, goals — optional.",
+      "s1.notesPh":"e.g. I've tried Weight Watchers twice, I'm on thyroid medication, I have a wedding in September...",
+      "s1.step":"Step 1 of 3","common.continue":"Continue →","common.back":"← Back",
+      "s2.title":"Pick a time that works.","s2.sub":"All consultations are 60 minutes at our Scottsdale studio.","s2.day":"Select a day","s2.times":"Available times",
+      "s3.title":"Almost there.","s3.sub":"We'll confirm by text within the hour. No credit card required.",
+      "s3.fn":"First name","s3.ln":"Last name","s3.email":"Email","s3.phone":"Mobile","s3.source":"How did you hear about us?",
+      "s3.sources":["Instagram","Google","A friend referred me","Driving by the studio","Other"],
+      "s3.confirm":"Confirm consultation ✓",
+      "done.title":"You're on the list.","done.body":"We've reserved your complimentary consultation. Our concierge will text you shortly to confirm.","done.cta":"Add to calendar",
+      "recap.when":"When","recap.focus":"Focus","recap.guest":"Guest","recap.where":"Where"
+    },
+    es: {
+      "nav.program":"Pérdida de Peso","nav.services":"Tratamientos","nav.voices":"Resultados","nav.visit":"Visítanos","nav.cta":"Agendar Consulta",
+      "hero.badge":"Inscripciones abiertas · Primavera 2026",
+      "hero.h1":'Baja <span class="pound">7&nbsp;kg</span><br/>en <em>seis semanas</em>,<br/>con gracia.',
+      "hero.lede":"Nuestro programa médico de pérdida de peso combina terapia GLP-1 con nutrición concierge, contorno corporal y laboratorios de vitalidad semanales — diseñado para transformar cómo te sientes, no sólo cómo te ves.",
+      "hero.ctaPrimary":"Consulta Gratuita","hero.ctaGhost":"Conoce el programa",
+      "offer.limited":"Límite de 40 personas","offer.title":"Consulta Élite de<br/>Pérdida de Peso",
+      "offer.sub":"Evaluación médica de 60 minutos con nuestra enfermera titulada: análisis InBody, estudios de laboratorio y un protocolo GLP-1 personalizado.",
+      "offer.priceWord":"Gratis","offer.priceMeta":"hasta el<br/>30 de abril, 2026",
+      "offer.feat1":"Semaglutida y tirzepatida supervisadas por médico","offer.feat2":"Análisis de composición InBody 570","offer.feat3":"Panel metabólico y hormonal completo incluido",
+      "offer.cta":"Reserva tu lugar","offer.fine":"Sin costo, sin compromiso · Aceptamos HSA/FSA",
+      "offer.chipTitle":"Consulta de Pérdida de Peso","offer.chipCta":"Reservar",
+      "strip.reviews":"4.9 · 840+ reseñas","strip.director":"Director Médico Titulado","strip.appts":"Citas la misma semana","strip.loc":"Scottsdale · 7640 E Redfield Rd",
+      "program.placeholder":"[ retrato editorial · candid<br/>de paciente en el programa, luz natural,<br/>bata de lino neutro, fondo taupe cálido ]",
+      "program.statTitle":"Reducción promedio de peso corporal","program.statBody":"De 312 pacientes que completaron el protocolo de 12 semanas (2024–25).",
+      "program.eyebrow":"· El Programa ·",
+      "program.h2":"Un camino de pérdida de peso <em>hecho para ti</em> — no una receta en una bolsa de plástico.",
+      "program.lede":"La mayoría de clínicas GLP-1 te entregan una pluma y un número. Nosotros sumamos una enfermera privada, un plan de cocina y un cuerpo que de verdad se siente mejor para la tercera semana.",
+      "program.wk1":"Sem 1","program.wk2":"Sem 2–6","program.wk3":"Sem 6–10","program.wk4":"Sem 12",
+      "program.p1t":"Evaluación Médica y Línea Base","program.p1s":"Laboratorios, InBody 570, panel hormonal, entrenamiento de inyección.",
+      "program.p2t":"Titulación y Nutrición","program.p2s":"Revisiones semanales con tu enfermera. Plan de macros de nuestra chef-dietista.",
+      "program.p3t":"Complementos de Contorno Corporal","program.p3s":"EmSculpt opcional, drenaje linfático, radiofrecuencia para firmeza.",
+      "program.p4t":"Protocolo de Mantenimiento","program.p4s":"Plan de reducción, seguimiento a 6 meses y programa de vitalidad a largo plazo.",
+      "program.tag1":"Clínico","program.tag2":"Guiado","program.tag3":"Estético","program.tag4":"Mantener",
+      "program.cta":"Empieza con consulta gratuita","program.ctaText":"Descarga el folleto del programa →",
+      "svc.h2":"Cada tratamiento, con <em>el mismo cuidado sereno</em>.",
+      "svc.lede":"De la pérdida de peso médicamente supervisada a la estética regenerativa, cada servicio lo realiza un profesional certificado, a la medida de tu piel, tu cuerpo y tu historia.",
+      "svc.flagship":"Insignia",
+      "svc.t1":"Pérdida de Peso<br/>Médica","svc.d1":"Terapia GLP-1, laboratorios metabólicos, InBody y nutrición concierge.","svc.p1":"Desde $249/mes",
+      "svc.t2":"EmSculpt NEO<br/>Contorno Corporal","svc.d2":"Aumenta músculo y elimina grasa en una sesión de 30 minutos.","svc.p2":"Desde $750/sesión",
+      "svc.t3":"Bótox y Rellenos<br/>Dermales","svc.d3":"Inyectables de movimiento natural, por nuestras enfermeras inyectoras certificadas.","svc.p3":"Desde $13/unidad",
+      "svc.t4":"Morpheus8<br/>Rejuvenecimiento Cutáneo","svc.d4":"Microagujas con RF para tono, textura y un sutil efecto lifting.","svc.p4":"Desde $1,200",
+      "svc.t5":"Hydrafacial<br/>Signature","svc.d5":"Limpieza profunda, exfoliación suave e infusión de suero personalizada.","svc.p5":"Desde $225",
+      "svc.t6":"Terapia IV<br/>y NAD+","svc.d6":"Goteos de hidratación, inmunidad y reparación celular, en suite privada.","svc.p6":"Desde $165",
+      "proof.l1":"Pérdida de peso promedio<br/>a las 12 semanas","proof.l2":"Pacientes en el programa<br/>Élite de pérdida de peso","proof.l3":"Calificación en Google<br/>de 840 reseñas","proof.l4":"De medicina estética<br/>liderada por médicos",
+      "voices.h2":"Pacientes, <em>en sus propias palabras</em>.","voices.lede":"No perseguimos números en la báscula — perseguimos el momento en que una clienta se ve en el espejo y sonríe. Aquí algunas.",
+      "consult.eyebrow":"· Consulta de Cortesía ·",
+      "consult.h2":"Comienza tu <em>transformación</em> con una consulta de 60 minutos, por nuestra cuenta.",
+      "consult.body":"Dinos cuándo te conviene. Nuestra concierge confirma en una hora y envía un pequeño formulario de salud para aprovechar tu visita.",
+      "consult.cta":"Agendar consulta completa",
+      "form.name":"Nombre","form.namePh":"Tu nombre completo","form.email":"Correo","form.goal":"Objetivo principal","form.submit":"Solicitar consulta →",
+      "form.goals":["Pérdida de peso (programa GLP-1)","Contorno corporal","Estética facial y de piel","IV y bienestar","Otra cosa"],
+      "ft.blurb":"Medicina estética y pérdida de peso médica lideradas por médicos, en un santuario sereno y de diseño en el norte de Scottsdale.",
+      "ft.h1":"Tratamientos","ft.l1a":"Pérdida de Peso Médica","ft.l1b":"Contorno Corporal","ft.l1c":"Inyectables","ft.l1d":"Rejuvenecimiento Cutáneo","ft.l1e":"Terapia IV",
+      "ft.h2":"Estudio","ft.l2a":"Acerca de Élite","ft.l2b":"Conoce al equipo","ft.l2c":"Membresía","ft.l2d":"Financiamiento","ft.l2e":"Tarjetas de regalo",
+      "ft.h3":"Visítanos","ft.addr":"7640 E Redfield Rd<br/>Scottsdale, AZ 85260","ft.hours":"Lun–Sáb · 9–7",
+      "ft.copyright":"© 2026 Élite Med Spa, PLLC · Director Médico: Dra. Anjali Rao, MD","ft.legal":"Privacidad · Términos · Aviso HIPAA",
+      "modal.eyebrow":"· Tu consulta gratuita ·","modal.h3":"60 minutos<br/>con nuestro <em>equipo médico</em>.",
+      "modal.body":"Una evaluación privada y sin presión, diseñada para mapear tus objetivos y armar el plan que se adapta a tu vida.",
+      "modal.li1":"Análisis de composición InBody","modal.li2":"Revisión de protocolo GLP-1 personalizado","modal.li3":"Recorrido de costo y seguros","modal.li4":"Tour del estudio y servicio de té",
+      "s1.title":"¿En qué quieres trabajar?","s1.sub":"Elige tu enfoque principal — puedes añadir más durante la consulta.",
+      "s1.g1":"Pérdida de peso (GLP-1)","s1.g2":"Contorno corporal","s1.g3":"Inyectables","s1.g4":"Rejuvenecimiento de piel","s1.g5":"IV y bienestar","s1.g6":"Aún no sé",
+      "s1.knowTitle":"¿Algo que deberíamos saber?","s1.knowSub":"Medicamentos, historial médico, metas — opcional.",
+      "s1.notesPh":"Ej. he intentado dos dietas, tomo medicamento para la tiroides, tengo una boda en septiembre...",
+      "s1.step":"Paso 1 de 3","common.continue":"Continuar →","common.back":"← Atrás",
+      "s2.title":"Elige un horario.","s2.sub":"Todas las consultas son de 60 minutos en nuestro estudio en Scottsdale.","s2.day":"Elige un día","s2.times":"Horarios disponibles",
+      "s3.title":"Casi listo.","s3.sub":"Confirmamos por mensaje en una hora. Sin tarjeta de crédito.",
+      "s3.fn":"Nombre","s3.ln":"Apellido","s3.email":"Correo","s3.phone":"Móvil","s3.source":"¿Cómo supiste de nosotros?",
+      "s3.sources":["Instagram","Google","Una amiga me refirió","Pasé por el estudio","Otro"],
+      "s3.confirm":"Confirmar consulta ✓",
+      "done.title":"Estás en la lista.","done.body":"Reservamos tu consulta de cortesía. Nuestra concierge te escribirá en breve para confirmar.","done.cta":"Añadir al calendario",
+      "recap.when":"Cuándo","recap.focus":"Enfoque","recap.guest":"Invitada","recap.where":"Dónde"
+    }
+  };
+
+  let LANG = 'en';
+  const t = (k) => (I18N[LANG] && I18N[LANG][k]) ?? (I18N.en[k] ?? k);
+
+  function applyI18n(){
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      el.dataset.i18nAttr.split(',').forEach(pair => {
+        const [attr,key] = pair.split(':').map(s=>s.trim());
+        if (attr && key) el.setAttribute(attr, t(key));
+      });
+    });
+    document.querySelectorAll('[data-i18n-options]').forEach(sel => {
+      const opts = t(sel.dataset.i18nOptions);
+      if (!Array.isArray(opts)) return;
+      const prev = sel.selectedIndex;
+      sel.innerHTML = opts.map(o=>`<option>${o}</option>`).join('');
+      sel.selectedIndex = Math.max(0, Math.min(prev, opts.length-1));
+    });
+    // language toggle UI
+    document.querySelectorAll('.lang-toggle button').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
+    // refresh testimonials for new language
+    if (window.__refreshQuotes) window.__refreshQuotes();
+  }
+
+  /* ========= top bar scrolled state ========= */
+  const topbar = document.getElementById('topbar');
+  const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ========= modal ========= */
+  const modal = document.getElementById('modal');
+  const openModal = () => { modal.classList.add('on'); document.body.style.overflow='hidden'; };
+  const closeModal = () => { modal.classList.remove('on'); document.body.style.overflow=''; };
+  document.querySelectorAll('[data-open-modal]').forEach(b => b.addEventListener('click', openModal));
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.classList.contains('on')) closeModal(); });
+
+  window.__openModalWithName = (name, email, goal) => {
+    openModal();
+    document.getElementById('fName').value = (name||'').split(' ')[0]||'';
+    document.getElementById('lName').value = (name||'').split(' ').slice(1).join(' ')||'';
+    document.getElementById('fEmail').value = email||'';
+    const chip = [...document.querySelectorAll('#goalChips .chip')].find(c => c.dataset.goal.toLowerCase().startsWith((goal||'').split(' ')[0].toLowerCase()));
+    if (chip){ document.querySelectorAll('#goalChips .chip').forEach(c=>c.classList.remove('on')); chip.classList.add('on'); }
+  };
+
+  /* goal chips */
+  document.getElementById('goalChips').addEventListener('click',(e)=>{
+    const c = e.target.closest('.chip'); if(!c) return;
+    document.querySelectorAll('#goalChips .chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+  });
+
+  /* step navigation */
+  const stepEls = {1:document.getElementById('step1'),2:document.getElementById('step2'),3:document.getElementById('step3'),done:document.getElementById('stepDone')};
+  const stepMarks = document.querySelectorAll('.stepper .step');
+  function goStep(n){
+    Object.values(stepEls).forEach(e=>e.classList.add('hidden'));
+    stepMarks.forEach(s=>s.classList.toggle('on', Number(s.dataset.s)<=n));
+    if (n==='done'){ stepEls.done.classList.remove('hidden'); stepMarks.forEach(s=>s.classList.add('on')); }
+    else stepEls[n].classList.remove('hidden');
+  }
+  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>goStep(Number(b.dataset.next))));
+  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>goStep(Number(b.dataset.back))));
+
+  /* day + time grids */
+  const dayChips = document.getElementById('dayChips');
+  const timeGrid = document.getElementById('timeGrid');
+  const toStep3 = document.getElementById('toStep3');
+  const today = new Date('2026-04-20');
+  const days = [];
+  for (let i=0;i<7;i++){
+    const d=new Date(today); d.setDate(d.getDate()+i);
+    days.push(d);
+  }
+  const dayLabel = d => d.toLocaleDateString('en-US',{weekday:'short'}) + ' ' + d.getDate();
+  let selDay=null, selTime=null;
+  dayChips.innerHTML = days.map((d,i)=>`<button type="button" class="chip ${i===1?'on':''}" data-i="${i}">${dayLabel(d)}</button>`).join('');
+  selDay = 1;
+  function renderTimes(){
+    const slots=['9:00 am','10:30 am','11:15 am','1:00 pm','2:30 pm','4:00 pm','5:15 pm','6:00 pm','7:00 pm'];
+    // mark some off by day to look realistic
+    const offPattern = [[2,5],[1,7],[0,3,6],[4],[3,8],[2,5],[1,6]];
+    const off = offPattern[selDay]||[];
+    timeGrid.innerHTML = slots.map((s,i)=>`<button type="button" class="time ${off.includes(i)?'off':''}${selTime===i?' on':''}" data-i="${i}">${s}</button>`).join('');
+  }
+  renderTimes();
+  dayChips.addEventListener('click',(e)=>{
+    const c=e.target.closest('.chip'); if(!c) return;
+    document.querySelectorAll('#dayChips .chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on'); selDay=Number(c.dataset.i); selTime=null; renderTimes(); toStep3.disabled=true;
+  });
+  timeGrid.addEventListener('click',(e)=>{
+    const t=e.target.closest('.time'); if(!t||t.classList.contains('off')) return;
+    document.querySelectorAll('#timeGrid .time').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on'); selTime=Number(t.dataset.i); toStep3.disabled=false;
+  });
+
+  /* submit -> success */
+  document.getElementById('submitBtn').addEventListener('click', ()=>{
+    const goal = (document.querySelector('#goalChips .chip.on')||{}).dataset?.goal || 'Weight loss';
+    const day = days[selDay]; const time = document.querySelector('#timeGrid .time.on')?.textContent||'';
+    const name = (document.getElementById('fName').value+' '+document.getElementById('lName').value).trim() || 'Guest';
+    const email = document.getElementById('fEmail').value || '—';
+    document.getElementById('recap').innerHTML = `
+      <div><span class="k">${t('recap.when')}</span><span class="v">${day.toLocaleDateString(LANG==='es'?'es-MX':'en-US',{weekday:'long',month:'long',day:'numeric'})} · ${time}</span></div>
+      <div><span class="k">${t('recap.focus')}</span><span class="v">${goal}</span></div>
+      <div><span class="k">${t('recap.guest')}</span><span class="v">${name} · ${email}</span></div>
+      <div><span class="k">${t('recap.where')}</span><span class="v">Élite Med Spa · 7640 E Redfield Rd, Scottsdale</span></div>
+    `;
+    goStep('done');
+  });
+  document.getElementById('doneBtn').addEventListener('click', ()=>{ closeModal(); setTimeout(()=>goStep(1),400); });
+
+  /* ========= testimonials ========= */
+  const quotesByLang = {
+    en: [
+      {q:"I'd tried every program, every app. Élite was the first place that treated my weight loss like medicine — and treated me like a person. 22 pounds and a closet I actually love.", nm:"Maren L.", pt:"Weight Loss · 4 months in"},
+      {q:"The consultation alone changed my understanding of what was happening with my body. By week eight my cravings were gone. By week twelve, so were 18 pounds.", nm:"Jacqueline O.", pt:"GLP-1 Program · 12 weeks"},
+      {q:"Everyone says 'medical-grade' these days. This is the first place that actually felt like a doctor's office dressed like the Aman. The calm is half the treatment.", nm:"Devon R.", pt:"Body Contouring · Ongoing"},
+      {q:"My nurse texts me back within minutes. The chef sent me recipes. The injector made me cry — in a good way. I didn't know a medspa could be like this.", nm:"Priya S.", pt:"Weight Loss + Skin · 6 months"},
+    ],
+    es: [
+      {q:"Había probado cada programa, cada app. Élite fue el primer lugar que trató mi pérdida de peso como medicina — y me trató como persona. 10 kilos menos y un clóset que de verdad amo.", nm:"Maren L.", pt:"Pérdida de peso · 4 meses"},
+      {q:"La consulta por sí sola cambió mi entendimiento de lo que pasaba con mi cuerpo. A la semana ocho, mis antojos desaparecieron. A la doce, también 8 kilos.", nm:"Jacqueline O.", pt:"Programa GLP-1 · 12 semanas"},
+      {q:"Todos dicen 'grado médico' últimamente. Este es el primer lugar que de verdad se sintió como un consultorio vestido como el Aman. La calma es la mitad del tratamiento.", nm:"Devon R.", pt:"Contorno corporal · En curso"},
+      {q:"Mi enfermera me responde en minutos. El chef me mandó recetas. La inyectora me hizo llorar — de felicidad. No sabía que un medspa podía ser así.", nm:"Priya S.", pt:"Peso + Piel · 6 meses"},
+    ]
+  };
+  let quotes = quotesByLang.en;
+  let qi=0; const qEl=document.getElementById('quote'), nmEl=document.getElementById('voice-nm'), ptEl=document.getElementById('voice-pt'), avEl=document.getElementById('voice-av');
+  const dots = document.getElementById('vDots'); dots.innerHTML = quotes.map((_,i)=>`<span class="${i===0?'on':''}"></span>`).join('');
+  function setQ(n){
+    qi=(n+quotes.length)%quotes.length;
+    qEl.style.opacity=0;
+    setTimeout(()=>{
+      qEl.textContent=quotes[qi].q; nmEl.textContent=quotes[qi].nm; ptEl.textContent=quotes[qi].pt; avEl.textContent=quotes[qi].nm[0];
+      dots.querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',i===qi));
+      qEl.style.opacity=1;
+    },200);
+  }
+  document.getElementById('vPrev').addEventListener('click',()=>setQ(qi-1));
+  document.getElementById('vNext').addEventListener('click',()=>setQ(qi+1));
+  setInterval(()=>setQ(qi+1), 7500);
+  window.__refreshQuotes = () => { quotes = quotesByLang[LANG] || quotesByLang.en; qi = qi % quotes.length; setQ(qi); };
+
+  /* ========= TWEAKS bridge ========= */
+  const hero = document.getElementById('hero');
+  function applyTweaks(){
+    LANG = (TWEAKS.lang === 'es') ? 'es' : 'en';
+    applyI18n();
+    hero.dataset.variant = TWEAKS.heroVariant || 'default';
+    document.body.dataset.hero = hero.dataset.variant;
+    document.body.dataset.density = TWEAKS.density || 'default';
+
+    // headline (language-aware)
+    const h1 = hero.querySelector('.hero-copy h1');
+    if (LANG === 'es'){
+      if (TWEAKS.headline === 'pounds'){
+        h1.innerHTML = `Baja <span class="pound">7&nbsp;kg</span><br/>en <em>seis semanas</em>,<br/>con gracia.`;
+      } else if (TWEAKS.headline === 'feel'){
+        h1.innerHTML = `Vuelve a <em>sentirte</em><br/>tú — <span class="pound">kilo</span><br/>a kilo.`;
+      } else {
+        h1.innerHTML = `Tu cuerpo,<br/><em>por fin</em> de tu<br/><span class="pound">lado</span>.`;
+      }
+    } else {
+      if (TWEAKS.headline === 'pounds'){
+        h1.innerHTML = `Lose <span class="pound">15&nbsp;lbs</span><br/>in <em>six weeks</em>,<br/>gracefully.`;
+      } else if (TWEAKS.headline === 'feel'){
+        h1.innerHTML = `Feel <em>like you</em><br/>again — <span class="pound">pound</span><br/>by pound.`;
+      } else {
+        h1.innerHTML = `Your body,<br/><em>finally</em> on your<br/><span class="pound">side</span>.`;
+      }
+    }
+
+    // offer card
+    const priceEl = document.querySelector('.offer-card .price');
+    const word = (TWEAKS.offer === 'free') ? t('offer.priceWord') : '$99';
+    priceEl.innerHTML = `<span class="strike">$275</span>${word}`;
+
+    // reflect tweaks UI state
+    document.querySelectorAll('.tweaks .opts').forEach(row=>{
+      const key = row.dataset.tweak;
+      row.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on', o.dataset.v===TWEAKS[key]));
+    });
+  }
+
+  // language toggle clicks (topbar pill)
+  document.querySelectorAll('.lang-toggle button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      TWEAKS.lang = b.dataset.lang;
+      applyTweaks();
+      try { window.parent.postMessage({type:'__edit_mode_set_keys', edits:{lang: b.dataset.lang}}, '*'); } catch(_){}
+    });
+  });
+
+  // tweak clicks
+  document.querySelectorAll('.tweaks .opts').forEach(row=>{
+    row.addEventListener('click',(e)=>{
+      const b=e.target.closest('.opt'); if(!b) return;
+      const key = row.dataset.tweak;
+      TWEAKS[key] = b.dataset.v;
+      applyTweaks();
+      try { window.parent.postMessage({type:'__edit_mode_set_keys', edits:{[key]: b.dataset.v}}, '*'); } catch(_){}
+    });
+  });
+
+  applyTweaks();
+
+  /* ========= edit mode protocol ========= */
+  const tweaksPanel = document.getElementById('tweaks');
+  window.addEventListener('message', (e)=>{
+    const t = e.data?.type;
+    if (t === '__activate_edit_mode') tweaksPanel.classList.add('on');
+    if (t === '__deactivate_edit_mode') tweaksPanel.classList.remove('on');
+  });
+  document.getElementById('twClose').addEventListener('click',()=>tweaksPanel.classList.remove('on'));
+  try { window.parent.postMessage({type:'__edit_mode_available'}, '*'); } catch(_){}
+</script>
+</body>
+</html>
